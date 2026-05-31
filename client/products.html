@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+
+    <meta http-equiv="X-UA-Compatibile" content="IE=edge">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        
+    <title>Products</title>
+
+    <link rel="stylesheet" href="style.css"/> 
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+
+    <div id="navbar-placeholder"></div>
+
+     
+
+
+
+
+
+
+
+
+
+
+
+
+    <section class="products" id="products">
+
+                <h2 class="heading" id="h1products">Our <span>Products</span></h2>
+
+            
+                <div class="packages">
+
+                    <div id="product-list"></div>
+
+                    <!--
+                    <div class="card">
+
+                        <h3 class="title">Basic pack</h3>
+
+                        <div class="card-box">
+
+                            <div class="card-content">
+
+                                <p>1 koncept logotipa</p>
+                                <p>2 revizije</p>
+                                <p>Brza isporuka</p>
+
+                            </div>
+
+                            <div class="price">
+
+                                <h3 class="title">99,99€</h3>
+
+                            </div>
+                                
+
+                            <div class="btn-box">
+                        
+                                
+                                <a href="#" class="btn">Add to cart</a>
+                    
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                
+                    <div class="card">
+
+                        <h3 class="title">Pro pack</h3>
+
+                        <div class="card-box">
+
+                            <div class="card-content">
+
+                                
+                                <p>3 koncepta logotipa</p>
+                                <p>5 revizija</p>
+                                <p>Branding smjernice</p>
+
+                            </div>
+
+                            <div class="price">
+
+                                <h3 class="title">199,99€</h3>
+
+                            </div>
+
+                            <div class="btn-box">
+                        
+                                
+                                <a href="#" class="btn">Add to cart</a>
+                    
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <h3 class="title">Premium pack</h3>
+
+                        <div class="card-box">
+
+                            <div class="card-content">
+
+                                
+                                <p>5 koncepta logotipa</p>
+                                <p>Neograničene revizije</p>
+                                <p>Kompletan branding</p>
+
+                            </div>
+
+                            <div class="price">
+
+                                <h3 class="title">499,99€</h3>
+
+                            </div>
+
+                            <div class="btn-box">
+                        
+                                
+                                <a href="#" class="btn add-to-cart"data-name="Basic paket" data-price="499.99">Add to cart</a>
+                    
+                            </div>
+
+                        </div>
+
+                    </div>
+                    -->    
+                
+                </div>
+            
+
+             </section>
+
+
+
+ 
+                <section id="admin-panel" style="display:none; padding:50px;">
+                <h2>Admin Panel</h2>
+
+                <div>
+                    <h3>Add Product</h3>
+                    <input id="name" placeholder="Product name" />
+                    <input id="desc" placeholder="Description" />
+                    <input id="price" placeholder="Price" />
+                    <button onclick="addProduct()">Add Product</button>
+                </div>
+
+                <div style="margin-top:30px;">
+                    <h3>Delete Product</h3>
+                    <input id="deleteId" placeholder="Product ID" />
+                    <button onclick="deleteProduct()">Delete</button>
+                </div>
+                </section>
+            
+            
+
+
+            
+            <div id="cart-panel" class="cart-panel" >
+
+                <div class="cart-top">
+                    
+
+                    <button id="close-cart">
+                        <i class='bx bx-x'></i>
+                    </button>
+                </div>
+
+
+                <h2>Your Cart</h2>
+                <div id="cart-items"></div>
+
+                <div class="cart-footer">
+                    <h3 id="cart-total">Total: 0€</h3>
+                    
+                </div>
+
+                <div class="cart-actions">
+                    <a href="checkout.html" class="checkout-btn">
+                        Checkout
+                    </a>
+                </div>
+            </div>
+        
+
+
+
+
+   <footer>
+
+        <div class="footer-text">
+
+            <p>Copyright &copy; 2026 by Logo Craft Studio | All Rights Reserved</p>
+
+        </div>
+
+        
+
+    </footer>         
+
+<div id="cart-overlay" class="cart-overlay"></div>
+
+<script src="components/navbar.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

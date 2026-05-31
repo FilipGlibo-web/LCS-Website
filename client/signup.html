@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<title>Sign Up</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div id="navbar-placeholder"></div>
+
+<section class="auth-page">
+
+    <form class="auth-box" id="signup-form">
+
+        <h1>Create Account</h1>
+
+        <input
+            type="text"
+            id="username"
+            placeholder="Username"
+            required
+        >
+
+        <input
+            type="email"
+            id="email"
+            placeholder="Email"
+            required
+        >
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Password"
+            required
+        >
+
+        <button id="signup-btn">
+            Create account
+        </button>
+
+        <p id="message"></p>
+
+    </form>
+
+</section>
+
+<script>
+
+const form =
+    document.getElementById("signup-form");
+
+form.addEventListener("submit", async (e) => {
+
+    e.preventDefault();
+
+    const username =
+        document.getElementById("username").value;
+
+    const email =
+        document.getElementById("email").value;
+
+    const password =
+        document.getElementById("password").value;
+
+    const btn =
+        document.getElementById("signup-btn");
+
+    const message =
+        document.getElementById("message");
+
+    btn.disabled = true;
+    btn.innerText = "Creating...";
+
+    try {
+
+        const res = await fetch(
+            "http://localhost:3000/signup",
+            {
+
+                method:"POST",
+
+                headers:{
+                    "Content-Type":"application/json"
+                },
+
+                body: JSON.stringify({
+                    username,
+                    email,
+                    password
+                })
+            }
+        );
+
+        const data =
+            await res.json();
+
+        if (!res.ok) {
+
+            message.innerText =
+                data.error;
+
+            btn.disabled = false;
+            btn.innerText =
+                "Create account";
+
+            return;
+        }
+
+        message.innerText =
+            "Verification email sent";
+
+    } catch(err) {
+
+        message.innerText =
+            "Server error";
+    }
+
+    btn.disabled = false;
+
+    btn.innerText =
+        "Create account";
+});
+
+</script>
+
+
+<script src="components/navbar.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

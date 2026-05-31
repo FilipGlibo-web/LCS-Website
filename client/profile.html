@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Profile</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+
+
+<body>
+
+<div id="navbar-placeholder"></div>
+
+
+<section class="profile-page">
+
+  <div class="profile-card">
+
+    <h1>Your Profile</h1>
+
+    <img
+      id="avatar-preview"
+      class="avatar"
+      src=""
+    >
+
+    <input
+      type="text"
+      id="profile-avatar"
+      placeholder="Avatar URL"
+    >
+
+    <input
+      type="text"
+      id="profile-username"
+      placeholder="Username"
+    >
+
+    <input
+      type="email"
+      id="profile-email"
+      disabled
+    >
+
+    <button onclick="saveProfile()">
+      Save Profile
+    </button>
+
+  </div>
+
+  <div class="password-box">
+
+    <h2>Change Password</h2>
+
+    <input
+      type="password"
+      id="old-password"
+      placeholder="Old Password"
+    >
+
+    <input
+      type="password"
+      id="new-password"
+      placeholder="New Password"
+    >
+
+    <button onclick="changePassword()">
+      Change Password
+    </button>
+
+  </div>
+
+</section>
+            <div id="cart-panel" class="cart-panel" >
+
+                <div class="cart-top">
+                    
+
+                    <button id="close-cart">
+                        <i class='bx bx-x'></i>
+                    </button>
+                </div>
+
+
+                <h2>Your Cart</h2>
+                <div id="cart-items"></div>
+
+                <div class="cart-footer">
+                    <h3 id="cart-total">Total: 0€</h3>
+                    
+                </div>
+
+                <div class="cart-actions">
+                    <a href="checkout.html" class="checkout-btn">
+                        Checkout
+                    </a>
+                </div>
+            </div>
+
+<script src="components/navbar.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

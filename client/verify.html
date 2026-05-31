@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Email Verification</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<section class="verify-page">
+
+  <div class="verify-box">
+
+    <h1>Email Verification</h1>
+
+    <p id="verify-message">
+      Verifying your email...
+    </p>
+
+    <a
+      href="login.html"
+      class="verify-btn"
+      id="login-link"
+      style="display:none;"
+    >
+      Go to Login
+    </a>
+
+  </div>
+
+</section>
+
+<script>
+const API = "http://localhost:3000";
+
+const message =
+  document.getElementById("verify-message");
+
+const loginLink =
+  document.getElementById("login-link");
+
+const token =
+  new URLSearchParams(window.location.search).get("token");
+
+async function verifyEmail() {
+  if (!token) {
+    message.innerText = "Verification token is missing.";
+    return;
+  }
+
+  try {
+    const res = await fetch(`${API}/verify-email`, {
+      method: "POST",
+
+      headers: {
+        "Content-Type": "application/json"
+      },
+
+      body: JSON.stringify({
+        token
+      })
+    });
+
+    const data = await res.json();
+
+    if (res.ok) {
+      message.innerText =
+        "Your email has been verified successfully. You can now login.";
+
+      loginLink.style.display = "inline-block";
+    } else {
+      message.innerText =
+        data.error || "Verification failed.";
+    }
+
+  } catch (error) {
+    message.innerText =
+      "Server error. Please try again later.";
+  }
+}
+
+verifyEmail();
+</script>
+
+</body>
+</html>
